@@ -141,7 +141,7 @@ def rebuild(p):
     # so they have to be prepared again.
 
     # Hires. fix (txt2img only): let the WebUI recalculate its sizes
-    if isinstance(p, Txt2Img):
+    if isinstance(p, Txt2Img):  # type: ignore
         for name in ["Hires upscale", "Hires resize", "Hires steps", "Hires upscaler"]:
             p.extra_generation_params.pop(name, None)
         p.init(p.all_prompts, p.all_seeds, p.all_subseeds)
@@ -265,7 +265,7 @@ def load_checkpoint(p, name):
 
     # Shown in the image info
     p.sd_model_name = info.name_for_extra
-    p.sd_model_hash = shared.sd_model.sd_model_hash
+    p.sd_model_hash = shared.sd_model.sd_model_hash  # type: ignore
 
 
 class CheckpointKeyword(extra_networks.ExtraNetwork):
@@ -332,7 +332,7 @@ class Script(scripts.Script):
     def title(self):
         return "Prompt Keywords"
 
-    def show(self, is_img2img):
+    def show(self, is_img2img):  # type: ignore
         # No own UI, always active
         return scripts.AlwaysVisible
 
