@@ -111,14 +111,9 @@ Type `<` in a prompt box (positive or negative, txt2img or img2img) to get a lis
 
 Settings section `Prompt Keywords` (key `prompt_keywords`) contains the options `prompt_keywords_debug` ("Print debug messages") and `prompt_keywords_autocomplete` (keyword suggestions when typing `<`).
 
-## FORK
+## Fork
 
-I'm not a Python expert but I fixed some issues as best as I could.
-
-1. `width` and `height` keywords are working again.
-2. Keywords are updated and applied once per batch. They were applied per batch, but updated per prompt before.
-3. Keywords are updated and applied once per `XYZ Plot` despite `Batch Count`. Use `Infinite Generation` instead of setting `Batch Count`, so keywords are updated and applied per generation.
-4. Keywords are removed from the prompt once they are applied. They used to stay in the prompt before, distracting you.
+This extension is a fork of [a1111-stable-diffusion-webui-randomizer-keywords](https://github.com/InfluxOW/a1111-stable-diffusion-webui-randomizer-keywords) by [InfluxOW](https://github.com/InfluxOW).
 
 ## Preset words
 
