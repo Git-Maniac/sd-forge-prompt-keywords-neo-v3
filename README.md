@@ -8,7 +8,7 @@ It adds keywords using the extra networks syntax. They let you set generation pa
 
 1. Open Forge Neo
 2. Go to Extensions → Install from URL
-3. GitHub Repository URL -> Paste this:
+3. GitHub Repository URL → Paste this:
    ```
    https://github.com/Git-Maniac/sd-forge-prompt-keywords-neo-v3
    ```
