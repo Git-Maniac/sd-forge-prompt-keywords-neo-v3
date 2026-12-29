@@ -4,15 +4,12 @@ This extension is for stable-diffusion-webui Forge-Neo from Haoming02: https://g
 
 It adds keywords using the extra networks syntax. They let you set generation parameters from inside the prompt, and allow randomization of those parameters when combined with the [Dynamic Prompts](https://github.com/abzaloff/sd-dynamic-prompts) extension.
 
-## Install
+## 📦 Installation
 
-Go to the `extensions` folder of the WebUI and run:
-
-```
-git clone https://github.com/Git-Maniac/sd-forge-prompt-keywords-neo-v3.git
-```
-
-Then restart the WebUI.
+1. Open Forge Neo
+2. Go to Extensions → Install from URL
+3. Paste: https://github.com/Git-Maniac/sd-forge-prompt-keywords-neo-v3
+4. Click Install and reload the WebUI
 
 ## Example
 
