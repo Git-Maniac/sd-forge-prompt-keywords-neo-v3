@@ -86,23 +86,7 @@ Each keyword only exists if its extension is installed and enabled. This is chec
 
 A preset keyword switches its extension on, even if the panel is switched off, and replaces the sliders of the panel. A preset from an XYZ plot axis (`[ACC]`, `[LS]`, `[OR]`, `[DM]` Preset) wins over the keyword. The image info contains the settings of the extension instead of the keyword. An unknown word prints a warning in the console and changes nothing.
 
-Each preset has one short word (the full preset name works too):
-
-`<auto_color_corrector:...>` (Auto Color Corrector):
-
-`standard` Standard, `natural` Natural, `gentle` Gentle, `full` Full Fix, `mood` Keep the Mood, `repair` Repair Only, `tone` Tone Only, `scan` Old Photo Scan, `portrait` Portrait, `night` Night & Low Light, `landscape` Landscape, `product` Product & Studio, `cast` Cast Only, `straighten` Straighten Only
-
-`<living_skin:...>` (Living Skin):
-
-`natural` Natural, `clean` Clean Even Tone, `soft` Soft Beauty, `editorial` Editorial Detail, `matte` Matte Studio, `flash` Flash Fix, `real` Real Skin Restore, `mature` Mature Skin, `body` Body Skin, `sun` Sun-Kissed, `freckles` Freckled, `rugged` Rugged Texture, `glass` Glass Skin, `dewy` Dewy Glow, `warm` Warm Healthy, `porcelain` Cool Porcelain
-
-`<optical_realism:...>` (Optical Realism):
-
-`real` Subtle Real Camera, `portrait` Portrait 85mm f/1.8, `dreamy` Portrait f/1.2 Dreamy, `street` Street 35mm f/5.6, `macro` Macro Close-up, `vintage` Vintage Lens, `film` Film Camera 35mm, `grain` Heavy Film Grain, `promist` Pro-Mist Cinema, `anamorphic` Anamorphic Flare, `city` Night City Glow, `aerial` Landscape Aerial Haze, `fog` Foggy Morning, `backlight` Backlit Rim Light, `dusty` Dusty Night Film, `flash` Digital Flash, `streaks` Anamorphic Night, `star` Star Filter Night, `cathedral` Cathedral Light, `miniature` Miniature World, `swirl` Swirly Vintage Portrait, `bubble` Soap Bubble Bokeh, `vhs` VHS Home Video, `crt` CRT Screen, `hexagon` Hexagon Night Bokeh, `glitch` Glitch Art, `retro` Retro Glass, `retrodeep` Retro Glass Deep, `panning` Panning Motion, `disposable` Disposable Camera, `fisheye` Fisheye Action Cam, `telephoto` Telephoto Compression, `haze` Golden Hour Haze, `glamour` Soft Focus Glamour, `candle` Candlelit Room, `concert` Concert Smoke, `cctv` Security Camera
-
-`<digital_mastering:...>` (Digital Mastering):
-
-`clean` Natural: Clean Polish, `vivid` Natural: Vivid Pop, `matte` Natural: Soft Matte, `crisp` Natural: Crisp Clear, `hdr` Natural: HDR Detail, `night` Natural: Night Clean, `food` Natural: Food Warm, `studio` Portrait: Studio Skin, `glamour` Portrait: Soft Glamour, `skin` Portrait: Golden Skin, `editorial` Portrait: Editorial Crisp, `lowkey` Portrait: Low-Key, `boudoir` Portrait: Boudoir Warm, `porcelain` Portrait: Porcelain, `portra` Film: Portra Golden, `olive` Film: Olive Signature, `amber` Film: Tungsten Amber, `emerald` Film: Emerald, `ektar` Film: Travel Ektar, `crimson` Film: Red Neon Night, `kodachrome` Film: Kodachrome, `velvia` Film: Velvia, `slide` Film: Cool Slide Stock, `faded` Film: Faded Vintage, `bleach` Film: Bleach Bypass, `cross` Film: Cross Process, `instant` Film: Instant Photo, `superia` Film: Superia Green, `summer` Film: Summer Gold, `tungsten` Film: Tungsten 800, `pastel` Film: Pastel Negative, `teal` Cinema: Teal & Orange, `blockbuster` Cinema: Blockbuster, `moody` Cinema: Moody Dark, `digital` Cinema: Digital Green, `neonoir` Cinema: Neo-Noir Blue, `dusty` Cinema: Dusty Night, `daynight` Cinema: Day for Night, `desert` Cinema: Desert Heat, `western` Cinema: Bronze Western, `clinical` Cinema: Clinical Cold, `chungking` Auteur: Chungking Neon, `love` Auteur: Mood for Love, `fallen` Auteur: Fallen Angels, `2046` Auteur: 2046, `happy` Auteur: Happy Together, `hongkong` Auteur: Hong Kong 90s, `saigon` Auteur: Saigon Rain, `street` Auteur: Matte Street, `anamorphic` Auteur: Golden Anamorphic, `thriller` Auteur: Sickly Thriller, `nordic` Auteur: Nordic Noir, `symmetry` Auteur: Pastel Symmetry, `golden` Mood: Golden Hour, `bluehour` Mood: Blue Hour, `lavender` Mood: Lavender Dusk, `cyberpunk` Mood: Cyberpunk Neon, `autumn` Mood: Autumn Warmth, `arctic` Mood: Arctic Cold, `flash` Mood: Flash Snapshot, `anime` Mood: Anime Vivid, `candle` Mood: Candlelight, `fog` Mood: Foggy Morning, `vaporwave` Mood: Vaporwave, `tropical` Mood: Tropical Summer, `silver` B&W: Classic Silver, `noir` B&W: Hard Noir, `infrared` B&W: Infrared, `sepia` B&W: Sepia, `selenium` B&W: Selenium, `cyanotype` B&W: Cyanotype, `greymatte` B&W: Soft Matte, `red` Splash: Red Accent, `yellow` Splash: Golden Yellow, `blue` Splash: Neon Blue, `green` Splash: Emerald Green, `pink` Splash: Pink Bloom, `subject` Splash: Subject in Colour
+Each preset has one short word (the full preset name works too). All words are listed under [Preset words](#preset-words) at the end of this file.
 
 ## Behavior
 
@@ -135,3 +119,207 @@ I'm not a Python expert but I fixed some issues as best as I could.
 2. Keywords are updated and applied once per batch. They were applied per batch, but updated per prompt before.
 3. Keywords are updated and applied once per `XYZ Plot` despite `Batch Count`. Use `Infinite Generation` instead of setting `Batch Count`, so keywords are updated and applied per generation.
 4. Keywords are removed from the prompt once they are applied. They used to stay in the prompt before, distracting you.
+
+## Preset words
+
+### Auto Color Corrector: `<auto_color_corrector:...>`
+
+| Word | Preset |
+|---|---|
+| `standard` | Standard |
+| `natural` | Natural |
+| `gentle` | Gentle |
+| `full` | Full Fix |
+| `mood` | Keep the Mood |
+| `repair` | Repair Only |
+| `tone` | Tone Only |
+| `scan` | Old Photo Scan |
+| `portrait` | Portrait |
+| `night` | Night & Low Light |
+| `landscape` | Landscape |
+| `product` | Product & Studio |
+| `cast` | Cast Only |
+| `straighten` | Straighten Only |
+
+### Living Skin: `<living_skin:...>`
+
+| Word | Preset |
+|---|---|
+| `natural` | Natural |
+| `clean` | Clean Even Tone |
+| `soft` | Soft Beauty |
+| `editorial` | Editorial Detail |
+| `matte` | Matte Studio |
+| `flash` | Flash Fix |
+| `real` | Real Skin Restore |
+| `mature` | Mature Skin |
+| `body` | Body Skin |
+| `sun` | Sun-Kissed |
+| `freckles` | Freckled |
+| `rugged` | Rugged Texture |
+| `glass` | Glass Skin |
+| `dewy` | Dewy Glow |
+| `warm` | Warm Healthy |
+| `porcelain` | Cool Porcelain |
+
+### Optical Realism: `<optical_realism:...>`
+
+| Word | Preset |
+|---|---|
+| `real` | Subtle Real Camera |
+| `portrait` | Portrait 85mm f/1.8 |
+| `dreamy` | Portrait f/1.2 Dreamy |
+| `street` | Street 35mm f/5.6 |
+| `macro` | Macro Close-up |
+| `vintage` | Vintage Lens |
+| `film` | Film Camera 35mm |
+| `grain` | Heavy Film Grain |
+| `promist` | Pro-Mist Cinema |
+| `anamorphic` | Anamorphic Flare |
+| `city` | Night City Glow |
+| `aerial` | Landscape Aerial Haze |
+| `fog` | Foggy Morning |
+| `backlight` | Backlit Rim Light |
+| `dusty` | Dusty Night Film |
+| `flash` | Digital Flash |
+| `streaks` | Anamorphic Night |
+| `star` | Star Filter Night |
+| `cathedral` | Cathedral Light |
+| `miniature` | Miniature World |
+| `swirl` | Swirly Vintage Portrait |
+| `bubble` | Soap Bubble Bokeh |
+| `vhs` | VHS Home Video |
+| `crt` | CRT Screen |
+| `hexagon` | Hexagon Night Bokeh |
+| `glitch` | Glitch Art |
+| `retro` | Retro Glass |
+| `retrodeep` | Retro Glass Deep |
+| `panning` | Panning Motion |
+| `disposable` | Disposable Camera |
+| `fisheye` | Fisheye Action Cam |
+| `telephoto` | Telephoto Compression |
+| `haze` | Golden Hour Haze |
+| `glamour` | Soft Focus Glamour |
+| `candle` | Candlelit Room |
+| `concert` | Concert Smoke |
+| `cctv` | Security Camera |
+
+### Digital Mastering: `<digital_mastering:...>`
+
+#### Natural
+
+| Word | Preset |
+|---|---|
+| `clean` | Clean Polish |
+| `vivid` | Vivid Pop |
+| `matte` | Soft Matte |
+| `crisp` | Crisp Clear |
+| `hdr` | HDR Detail |
+| `night` | Night Clean |
+| `food` | Food Warm |
+
+#### Portrait
+
+| Word | Preset |
+|---|---|
+| `studio` | Studio Skin |
+| `glamour` | Soft Glamour |
+| `skin` | Golden Skin |
+| `editorial` | Editorial Crisp |
+| `lowkey` | Low-Key |
+| `boudoir` | Boudoir Warm |
+| `porcelain` | Porcelain |
+
+#### Film
+
+| Word | Preset |
+|---|---|
+| `portra` | Portra Golden |
+| `olive` | Olive Signature |
+| `amber` | Tungsten Amber |
+| `emerald` | Emerald |
+| `ektar` | Travel Ektar |
+| `crimson` | Red Neon Night |
+| `kodachrome` | Kodachrome |
+| `velvia` | Velvia |
+| `slide` | Cool Slide Stock |
+| `faded` | Faded Vintage |
+| `bleach` | Bleach Bypass |
+| `cross` | Cross Process |
+| `instant` | Instant Photo |
+| `superia` | Superia Green |
+| `summer` | Summer Gold |
+| `tungsten` | Tungsten 800 |
+| `pastel` | Pastel Negative |
+
+#### Cinema
+
+| Word | Preset |
+|---|---|
+| `teal` | Teal & Orange |
+| `blockbuster` | Blockbuster |
+| `moody` | Moody Dark |
+| `digital` | Digital Green |
+| `neonoir` | Neo-Noir Blue |
+| `dusty` | Dusty Night |
+| `daynight` | Day for Night |
+| `desert` | Desert Heat |
+| `western` | Bronze Western |
+| `clinical` | Clinical Cold |
+
+#### Auteur
+
+| Word | Preset |
+|---|---|
+| `chungking` | Chungking Neon |
+| `love` | Mood for Love |
+| `fallen` | Fallen Angels |
+| `2046` | 2046 |
+| `happy` | Happy Together |
+| `hongkong` | Hong Kong 90s |
+| `saigon` | Saigon Rain |
+| `street` | Matte Street |
+| `anamorphic` | Golden Anamorphic |
+| `thriller` | Sickly Thriller |
+| `nordic` | Nordic Noir |
+| `symmetry` | Pastel Symmetry |
+
+#### Mood
+
+| Word | Preset |
+|---|---|
+| `golden` | Golden Hour |
+| `bluehour` | Blue Hour |
+| `lavender` | Lavender Dusk |
+| `cyberpunk` | Cyberpunk Neon |
+| `autumn` | Autumn Warmth |
+| `arctic` | Arctic Cold |
+| `flash` | Flash Snapshot |
+| `anime` | Anime Vivid |
+| `candle` | Candlelight |
+| `fog` | Foggy Morning |
+| `vaporwave` | Vaporwave |
+| `tropical` | Tropical Summer |
+
+#### B&W
+
+| Word | Preset |
+|---|---|
+| `silver` | Classic Silver |
+| `noir` | Hard Noir |
+| `infrared` | Infrared |
+| `sepia` | Sepia |
+| `selenium` | Selenium |
+| `cyanotype` | Cyanotype |
+| `greymatte` | Soft Matte |
+
+#### Splash
+
+| Word | Preset |
+|---|---|
+| `red` | Red Accent |
+| `yellow` | Golden Yellow |
+| `blue` | Neon Blue |
+| `green` | Emerald Green |
+| `pink` | Pink Bloom |
+| `subject` | Subject in Colour |
