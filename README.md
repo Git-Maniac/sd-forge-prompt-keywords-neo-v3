@@ -71,6 +71,39 @@ The extension adds the following special keywords to be used in prompts:
 - `<mask_blur:2>` - Mask Blur (img2img)
 - `<inpainting_mask_weight:2>` - Inpainting Mask Weight (img2img)
 
+## Compatible extensions
+
+Prompt Keywords is compatible with these four post-processing extensions by [sca-285](https://github.com/sca-285). They are optional. If you use them, you can choose their presets in the prompt:
+
+| Extension | GitHub | Example keyword |
+|---|---|---|
+| Auto Color Corrector | [sca-285/sd-forge-auto-color-corrector](https://github.com/sca-285/sd-forge-auto-color-corrector) | `<auto_color_corrector:natural>` |
+| Living Skin | [sca-285/sd-living-skin](https://github.com/sca-285/sd-living-skin) | `<living_skin:real>` |
+| Optical Realism | [sca-285/sd-forge-optical-realism](https://github.com/sca-285/sd-forge-optical-realism) | `<optical_realism:real>` |
+| Digital Mastering | [sca-285/sd-webui-digital-mastering](https://github.com/sca-285/sd-webui-digital-mastering) | `<digital_mastering:clean>` |
+
+Each keyword only exists if its extension is installed and enabled. This is checked when the WebUI starts, and the console lists the keywords that are off. A keyword that is off is not suggested and has no effect.
+
+A preset keyword switches its extension on, even if the panel is switched off, and replaces the sliders of the panel. A preset from an XYZ plot axis (`[ACC]`, `[LS]`, `[OR]`, `[DM]` Preset) wins over the keyword. The image info contains the settings of the extension instead of the keyword. An unknown word prints a warning in the console and changes nothing.
+
+Each preset has one short word (the full preset name works too):
+
+`<auto_color_corrector:...>` (Auto Color Corrector):
+
+`standard` Standard, `natural` Natural, `gentle` Gentle, `full` Full Fix, `mood` Keep the Mood, `repair` Repair Only, `tone` Tone Only, `scan` Old Photo Scan, `portrait` Portrait, `night` Night & Low Light, `landscape` Landscape, `product` Product & Studio, `cast` Cast Only, `straighten` Straighten Only
+
+`<living_skin:...>` (Living Skin):
+
+`natural` Natural, `clean` Clean Even Tone, `soft` Soft Beauty, `editorial` Editorial Detail, `matte` Matte Studio, `flash` Flash Fix, `real` Real Skin Restore, `mature` Mature Skin, `body` Body Skin, `sun` Sun-Kissed, `freckles` Freckled, `rugged` Rugged Texture, `glass` Glass Skin, `dewy` Dewy Glow, `warm` Warm Healthy, `porcelain` Cool Porcelain
+
+`<optical_realism:...>` (Optical Realism):
+
+`real` Subtle Real Camera, `portrait` Portrait 85mm f/1.8, `dreamy` Portrait f/1.2 Dreamy, `street` Street 35mm f/5.6, `macro` Macro Close-up, `vintage` Vintage Lens, `film` Film Camera 35mm, `grain` Heavy Film Grain, `promist` Pro-Mist Cinema, `anamorphic` Anamorphic Flare, `city` Night City Glow, `aerial` Landscape Aerial Haze, `fog` Foggy Morning, `backlight` Backlit Rim Light, `dusty` Dusty Night Film, `flash` Digital Flash, `streaks` Anamorphic Night, `star` Star Filter Night, `cathedral` Cathedral Light, `miniature` Miniature World, `swirl` Swirly Vintage Portrait, `bubble` Soap Bubble Bokeh, `vhs` VHS Home Video, `crt` CRT Screen, `hexagon` Hexagon Night Bokeh, `glitch` Glitch Art, `retro` Retro Glass, `retrodeep` Retro Glass Deep, `panning` Panning Motion, `disposable` Disposable Camera, `fisheye` Fisheye Action Cam, `telephoto` Telephoto Compression, `haze` Golden Hour Haze, `glamour` Soft Focus Glamour, `candle` Candlelit Room, `concert` Concert Smoke, `cctv` Security Camera
+
+`<digital_mastering:...>` (Digital Mastering):
+
+`clean` Natural: Clean Polish, `vivid` Natural: Vivid Pop, `matte` Natural: Soft Matte, `crisp` Natural: Crisp Clear, `hdr` Natural: HDR Detail, `night` Natural: Night Clean, `food` Natural: Food Warm, `studio` Portrait: Studio Skin, `glamour` Portrait: Soft Glamour, `skin` Portrait: Golden Skin, `editorial` Portrait: Editorial Crisp, `lowkey` Portrait: Low-Key, `boudoir` Portrait: Boudoir Warm, `porcelain` Portrait: Porcelain, `portra` Film: Portra Golden, `olive` Film: Olive Signature, `amber` Film: Tungsten Amber, `emerald` Film: Emerald, `ektar` Film: Travel Ektar, `crimson` Film: Red Neon Night, `kodachrome` Film: Kodachrome, `velvia` Film: Velvia, `slide` Film: Cool Slide Stock, `faded` Film: Faded Vintage, `bleach` Film: Bleach Bypass, `cross` Film: Cross Process, `instant` Film: Instant Photo, `superia` Film: Superia Green, `summer` Film: Summer Gold, `tungsten` Film: Tungsten 800, `pastel` Film: Pastel Negative, `teal` Cinema: Teal & Orange, `blockbuster` Cinema: Blockbuster, `moody` Cinema: Moody Dark, `digital` Cinema: Digital Green, `neonoir` Cinema: Neo-Noir Blue, `dusty` Cinema: Dusty Night, `daynight` Cinema: Day for Night, `desert` Cinema: Desert Heat, `western` Cinema: Bronze Western, `clinical` Cinema: Clinical Cold, `chungking` Auteur: Chungking Neon, `love` Auteur: Mood for Love, `fallen` Auteur: Fallen Angels, `2046` Auteur: 2046, `happy` Auteur: Happy Together, `hongkong` Auteur: Hong Kong 90s, `saigon` Auteur: Saigon Rain, `street` Auteur: Matte Street, `anamorphic` Auteur: Golden Anamorphic, `thriller` Auteur: Sickly Thriller, `nordic` Auteur: Nordic Noir, `symmetry` Auteur: Pastel Symmetry, `golden` Mood: Golden Hour, `bluehour` Mood: Blue Hour, `lavender` Mood: Lavender Dusk, `cyberpunk` Mood: Cyberpunk Neon, `autumn` Mood: Autumn Warmth, `arctic` Mood: Arctic Cold, `flash` Mood: Flash Snapshot, `anime` Mood: Anime Vivid, `candle` Mood: Candlelight, `fog` Mood: Foggy Morning, `vaporwave` Mood: Vaporwave, `tropical` Mood: Tropical Summer, `silver` B&W: Classic Silver, `noir` B&W: Hard Noir, `infrared` B&W: Infrared, `sepia` B&W: Sepia, `selenium` B&W: Selenium, `cyanotype` B&W: Cyanotype, `greymatte` B&W: Soft Matte, `red` Splash: Red Accent, `yellow` Splash: Golden Yellow, `blue` Splash: Neon Blue, `green` Splash: Emerald Green, `pink` Splash: Pink Bloom, `subject` Splash: Subject in Colour
+
 ## Behavior
 
 - Keywords are applied *per batch*, not per prompt. Only the first prompt of a batch is evaluated.

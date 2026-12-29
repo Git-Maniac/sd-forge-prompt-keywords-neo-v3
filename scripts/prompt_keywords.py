@@ -16,10 +16,20 @@
 # Rules:
 # - Keywords are applied once per batch, using only the first prompt of the batch.
 # - If a keyword appears several times, only the first one counts.
+#
+# Preset keywords like <living_skin:real> choose a preset of a post-processing
+# extension. The short words for the presets are in lib_pk/preset_words.py.
 
+import importlib
 import os
 import re
 
+from lib_pk.preset_words import (
+    AUTO_COLOR_CORRECTOR_WORDS,
+    DIGITAL_MASTERING_WORDS,
+    LIVING_SKIN_WORDS,
+    OPTICAL_REALISM_WORDS,
+)
 from modules import (
     processing,
     rng,
@@ -53,6 +63,11 @@ def debug(message):
     # Only prints if the option "Print debug messages" is enabled in the settings
     if shared.opts.data.get("prompt_keywords_debug", False):
         print(f"[Prompt Keywords] {message}")
+
+
+def warn(message):
+    # Always printed: the user typed something that could not be applied
+    print(f"[Prompt Keywords] {message}")
 
 
 # ---------------------------------------------------------------------------
@@ -283,6 +298,122 @@ class CheckpointKeyword(extra_networks.ExtraNetwork):
         pass
 
 
+# ---------------------------------------------------------------------------
+# Preset keywords for the post-processing extensions
+# ---------------------------------------------------------------------------
+#
+# Each of these extensions can get a preset from its X/Y/Z plot axis: the axis
+# stores it on p (for Living Skin in p._ls_xyz), and the extension applies it
+# after the image is made, even if its panel is switched off. A preset keyword
+# uses the same way in, so the other extensions do not have to be changed.
+#
+# A preset keyword only exists if its extension is there, see
+# remove_unavailable_keywords().
+
+
+def is_script_loaded(file_name):
+    # True if the WebUI has loaded a script file with this name. Disabled and
+    # missing extensions are not in this list. The folder name does not matter,
+    # so it also works if an extension was cloned into another folder.
+    for data in scripts.scripts_data:
+        if os.path.basename(data.path) == file_name:
+            return True
+    return False
+
+
+def load_presets(module_name):
+    # The presets of another extension, or None if they cannot be imported
+    try:
+        module = importlib.import_module(module_name)
+    except ImportError:
+        return None
+    return module.PRESETS
+
+
+class PresetKeyword(extra_networks.ExtraNetwork):
+    # <living_skin:real> tells Living Skin to use the preset "Real Skin Restore"
+    #
+    # name:          keyword name
+    # attribute:     where the other extension looks for its X/Y/Z values on p
+    # module:        module of the other extension that holds its presets
+    # words:         short word -> full preset name
+    # infotext_keys: entries the other extension writes into the image info
+    def __init__(self, name, attribute, module, words, infotext_keys):
+        super().__init__(name)
+        self.attribute = attribute
+        self.module = module
+        self.words = words
+        self.infotext_keys = infotext_keys
+        # Set on p while the preset in p.<attribute> comes from this keyword.
+        # Without it we could not tell our preset from one of an XYZ plot.
+        self.marker = f"_prompt_keyword_{name}"
+
+    def activate(self, p, params_list):
+        # Called before every batch, and a second time for Hires. fix
+        if not params_list:
+            return
+
+        values = getattr(p, self.attribute, None) or {}
+        # Already chosen: by the XYZ plot, or by this keyword a moment ago
+        if "preset" in values:
+            return
+
+        # The WebUI splits a tag at every ":", but full names like
+        # "Natural: Clean Polish" contain one, so put the parts together again
+        preset = self.find_preset(":".join(params_list[0].items))
+        if preset is None:
+            return
+
+        # A fresh dict: the XYZ plot copies p, so a shared dict must not be changed
+        setattr(p, self.attribute, {**values, "preset": preset})
+        setattr(p, self.marker, True)
+        debug(f"Set {self.name} preset -> {preset}")
+
+    def deactivate(self, p):
+        # Required by the WebUI (the base class raises NotImplementedError). Nothing to do.
+        pass
+
+    def forget(self, p):
+        # Removes the preset of the last batch. Without this, a batch without
+        # the tag would still get the preset of the batch before it.
+        if not getattr(p, self.marker, False):
+            return
+
+        values = dict(getattr(p, self.attribute))
+        values.pop("preset", None)
+        setattr(p, self.attribute, values)
+        setattr(p, self.marker, False)
+
+        # The other extension wrote this for the last batch, it is not true anymore
+        for key in self.infotext_keys:
+            p.extra_generation_params.pop(key, None)
+
+    def is_available(self):
+        # Each extension has a script file with the same name as its keyword,
+        # for example living_skin.py for <living_skin:...>
+        if not is_script_loaded(f"{self.name}.py"):
+            return False
+        return load_presets(self.module) is not None
+
+    def find_preset(self, text):
+        # The full preset name for what was typed, or None if there is no such preset
+        presets = load_presets(self.module)
+        wanted = text.strip().lower()
+
+        # A short word, e.g. "clean"
+        name = self.words.get(wanted)
+        if name in presets:
+            return name
+
+        # The full name also works, e.g. "Natural: Clean Polish"
+        for preset_name in presets:
+            if preset_name.lower() == wanted:
+                return preset_name
+
+        warn(f"<{self.name}:{text}> ignored, unknown preset")
+        return None
+
+
 # All keywords. Parameters are attributes of the Processing class (p).
 all_keywords = [
     SettingKeyword("cfg_scale", float, minimum=1),
@@ -320,6 +451,14 @@ all_keywords = [
     SettingKeyword("inpainting_mask_weight", float, only_for=Img2Img),
     # model
     CheckpointKeyword(),
+    # presets of the post-processing extensions
+    PresetKeyword(
+        "auto_color_corrector", "_acc_xyz", "lib_acc.presets", AUTO_COLOR_CORRECTOR_WORDS,
+        ["Auto Color Corrector", "Auto Color Corrector found"],
+    ),
+    PresetKeyword("living_skin", "_ls_xyz", "lib_ls.presets", LIVING_SKIN_WORDS, ["Living Skin"]),
+    PresetKeyword("optical_realism", "_or_xyz", "lib_or.presets", OPTICAL_REALISM_WORDS, ["Optical Realism"]),
+    PresetKeyword("digital_mastering", "_dm_xyz", "lib_dm.presets", DIGITAL_MASTERING_WORDS, ["Digital Mastering"]),
 ]
 
 
@@ -346,6 +485,12 @@ class Script(scripts.Script):
         # Runs before the WebUI reads the tags and activates LoRAs.
         # Load the checkpoint now, wherever its tag is in the prompt,
         # so that LoRAs are applied to the new model.
+
+        # Presets of the last batch must not stay
+        for keyword in all_keywords:
+            if isinstance(keyword, PresetKeyword):
+                keyword.forget(p)
+
         match = re.search(r"<checkpoint:([^>:]*)", p.prompts[0])
         if match:
             load_checkpoint(p, match.group(1).strip())
@@ -461,6 +606,11 @@ def keyword_info(keyword):
     if type_text == "true/false":
         values = ["true", "false"]
 
+    # Preset keywords suggest their short words
+    if isinstance(keyword, PresetKeyword):
+        type_text = "preset"
+        values = list(keyword.words)
+
     return {
         "name": keyword.name,
         "type": type_text,
@@ -487,7 +637,22 @@ def add_api(app):
 # ---------------------------------------------------------------------------
 
 
+def remove_unavailable_keywords():
+    # A preset keyword without its extension must not do anything: it is not
+    # registered, not suggested and not removed from the prompt.
+    # This can only be checked after all scripts are loaded.
+    # list(...) makes a copy, because we remove from the list while going through it
+    for keyword in list(all_keywords):
+        if not isinstance(keyword, PresetKeyword):
+            continue
+        if keyword.is_available():
+            continue
+        all_keywords.remove(keyword)
+        print(f"[Prompt Keywords] <{keyword.name}:...> is off, its extension is missing or disabled")
+
+
 def on_app_started(demo, app):
+    remove_unavailable_keywords()
     print(f"[Prompt Keywords] Supported keywords: {', '.join(k.name for k in all_keywords)}")
     for keyword in all_keywords:
         extra_networks.register_extra_network(keyword)
